@@ -17,6 +17,9 @@ import championshipRing from '../Ring.png'
 import championshipBelt from '../Belt.png'
 
 const BRANDS = ['Ferris', 'Scag', 'Wright']
+// Set to true to restore the original leaderboard.
+const SHOW_LEADERBOARD = false
+const DRAWING_TIME = Date.parse('2026-12-01T13:00:00-05:00')
 
 function normalizeBrand(raw) {
   if (Array.isArray(raw)) raw = raw[0] || ''
@@ -264,7 +267,66 @@ function LiveDrawingBanner() {
         <div><div className="text-2xl font-black text-yellow-400">12:00 PM</div><div className="text-xs uppercase tracking-wider text-zinc-400">Central</div></div>
         <div><div className="text-2xl font-black text-yellow-400">1:00 PM</div><div className="text-xs uppercase tracking-wider text-zinc-400">Eastern</div></div>
       </div>
-      <a href="https://www.facebook.com/groups/1424767869642388/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-lg bg-[#1877F2] hover:bg-blue-600 px-6 py-4 font-bold text-white transition-colors focus-visible:ring-2 focus-visible:ring-white">JOIN THE FACEBOOK GROUP</a>
+      <a href="https://www.facebook.com/groups/1424767869642388/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-yellow-200 via-yellow-400 to-yellow-600 px-6 py-4 font-bold text-black shadow-lg shadow-yellow-500/20 transition-all hover:brightness-110 hover:shadow-yellow-500/40 focus-visible:ring-2 focus-visible:ring-white">JOIN THE FACEBOOK GROUP</a>
+    </section>
+  )
+}
+
+function ChampionshipReveal() {
+  const [remaining, setRemaining] = useState(() => Math.max(0, DRAWING_TIME - Date.now()))
+  useEffect(() => {
+    const timer = setInterval(() => setRemaining(Math.max(0, DRAWING_TIME - Date.now())), 1000)
+    return () => clearInterval(timer)
+  }, [])
+  const seconds = Math.floor(remaining / 1000)
+  const units = [
+    ['Days', Math.floor(seconds / 86400)],
+    ['Hours', Math.floor(seconds / 3600) % 24],
+    ['Minutes', Math.floor(seconds / 60) % 60],
+    ['Seconds', seconds % 60],
+  ]
+  return (
+    <section className="overflow-hidden rounded-2xl border border-yellow-500/30 bg-gradient-to-b from-zinc-900 via-black to-zinc-950 text-center">
+      <div className="p-6 md:p-10 space-y-6">
+        <div className="inline-flex rounded-full border border-yellow-500/30 bg-yellow-500/10 px-4 py-2 text-xs font-bold tracking-widest text-yellow-400 uppercase">2026 Championship · The Final Reveal</div>
+        <div className="flex items-center justify-center gap-4 md:gap-8">
+          <img src={championshipRing} alt="Championship ring" className="w-1/3 max-w-[190px] h-28 md:h-44 object-contain drop-shadow-[0_0_24px_rgba(234,179,8,0.25)]" />
+          <Trophy aria-hidden="true" className="w-12 h-12 md:w-20 md:h-20 text-yellow-400 shrink-0" />
+          <img src={championshipBelt} alt="Championship belt" className="w-1/3 max-w-[240px] h-28 md:h-44 object-contain drop-shadow-[0_0_24px_rgba(234,179,8,0.25)]" />
+        </div>
+        <div>
+          <h2 className="text-3xl md:text-5xl font-black text-yellow-400">THE SALES ARE IN.</h2>
+          <p className="text-2xl md:text-4xl font-black text-white mt-2">THE MOMENT IS ALMOST HERE.</p>
+          <p className="text-zinc-400 max-w-xl mx-auto mt-4">You've put in the work. Now it's time to crown our champions and reveal our sweepstakes winners.</p>
+        </div>
+        <div className="max-w-2xl mx-auto rounded-xl border border-yellow-500/20 bg-zinc-900 p-5">
+          <p className="text-sm font-bold tracking-widest text-yellow-400">FINAL RESULTS · AWAITING THE REVEAL</p>
+          <div aria-hidden="true" className="h-1.5 rounded-full bg-zinc-800 overflow-hidden mt-4"><div className="h-full w-full rounded-full bg-gradient-to-r from-yellow-700 via-yellow-300 to-yellow-600 motion-safe:animate-pulse" /></div>
+          <p className="text-sm text-zinc-400 mt-3">The winners will be revealed live.</p>
+        </div>
+        <div className="border-t border-zinc-800 pt-6">
+          <p className="flex justify-center items-center gap-2 text-sm font-bold tracking-widest"><span className="h-2.5 w-2.5 rounded-full bg-red-500" aria-hidden="true" /> LIVE ON FACEBOOK</p>
+          <p className="text-xl md:text-2xl font-bold mt-4">Tuesday, December 1, 2026</p>
+          <div className="flex justify-center gap-8 mt-4">
+            <div><p className="text-2xl font-black text-yellow-400">12:00 PM</p><p className="text-xs tracking-widest text-zinc-400">CENTRAL</p></div>
+            <div><p className="text-2xl font-black text-yellow-400">1:00 PM</p><p className="text-xs tracking-widest text-zinc-400">EASTERN</p></div>
+          </div>
+          {remaining > 0 ? (
+            <div className="grid grid-cols-4 gap-2 max-w-md mx-auto mt-6" aria-label="Countdown to scheduled drawing">
+              {units.map(([label, value]) => <div key={label} className="rounded-lg border border-zinc-800 bg-zinc-900 py-3"><div className="text-xl md:text-3xl font-black tabular-nums text-yellow-400">{String(value).padStart(2, '0')}</div><div className="text-[10px] md:text-xs uppercase text-zinc-400">{label}</div></div>)}
+            </div>
+          ) : <p className="mt-6 text-yellow-400 font-semibold">It's time for the scheduled reveal. Visit the Facebook group for updates.</p>}
+        </div>
+        <div>
+          <h3 className="text-2xl font-black mb-4">Will your name be called?</h3>
+          <a href="https://www.facebook.com/groups/1424767869642388/" target="_blank" rel="noopener noreferrer" className="inline-flex w-full max-w-lg items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-yellow-200 via-yellow-400 to-yellow-600 px-5 py-4 font-black text-black shadow-lg shadow-yellow-500/20 transition-all hover:brightness-110 hover:shadow-yellow-500/40 focus-visible:ring-2 focus-visible:ring-white">JOIN THE FACEBOOK GROUP <span aria-hidden="true">↗</span></a>
+          <p className="text-sm text-zinc-400 mt-3">Join the group so you don't miss the big reveal.</p>
+        </div>
+      </div>
+      <div className="border-t border-yellow-500/20 bg-zinc-900 p-6">
+        <p className="text-2xl md:text-3xl font-black text-yellow-400">$30,000 IN TOTAL REWARDS</p>
+        <p className="text-sm text-zinc-400 mt-2">One championship. One unforgettable finish.</p>
+      </div>
     </section>
   )
 }
@@ -623,7 +685,13 @@ export default function App() {
           </TabButton>
         </nav>
 
-        {tab === 'scoreboard' && (
+        {tab === 'scoreboard' && !SHOW_LEADERBOARD && (
+          <div className="animate-fade-up pb-12">
+            <ChampionshipReveal />
+          </div>
+        )}
+
+        {tab === 'scoreboard' && SHOW_LEADERBOARD && (
           <div className="space-y-8 animate-fade-up pb-12">
             <LiveDrawingBanner />
             <PrizeShowcase
