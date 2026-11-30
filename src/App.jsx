@@ -18,8 +18,6 @@ import championshipRing from '../Ring.png'
 import championshipBelt from '../Belt.png'
 
 const BRANDS = ['Ferris', 'Scag', 'Wright']
-// Set to true to restore the original leaderboard.
-const SHOW_LEADERBOARD = false
 
 function normalizeBrand(raw) {
   if (Array.isArray(raw)) raw = raw[0] || ''
@@ -269,24 +267,6 @@ function LiveDrawingBanner() {
       </div>
       <a href="https://www.facebook.com/groups/1424767869642388/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-yellow-200 via-yellow-400 to-yellow-600 px-6 py-4 font-bold text-black shadow-lg shadow-yellow-500/20 transition-all hover:brightness-110 hover:shadow-yellow-500/40 focus-visible:ring-2 focus-visible:ring-white">JOIN THE FACEBOOK GROUP</a>
     </section>
-  )
-}
-
-function ChampionshipReveal({ onRegister, onUpload }) {
-  return (
-    <div className="space-y-6">
-      <section className="rounded-2xl border border-yellow-500/30 bg-gradient-to-br from-zinc-900 via-black to-zinc-900 p-6 md:p-8 text-center">
-        <p className="text-sm font-bold uppercase tracking-widest text-green-400 mb-3">Sales submissions are still open</p>
-        <h2 className="text-3xl md:text-4xl font-black text-yellow-400">THERE'S STILL TIME TO ENTER!</h2>
-        <p className="text-zinc-300 max-w-2xl mx-auto mt-3">The Vanguard Sweepstakes is not closed yet. If you have eligible Vanguard-powered unit sales to submit, you can still register them or upload your sales before entries close.</p>
-        <div className="flex flex-wrap justify-center gap-3 mt-6">
-          <button type="button" onClick={onRegister} className="rounded-lg bg-yellow-500 hover:bg-yellow-400 px-6 py-3 font-bold text-black transition-colors">REGISTER SALES</button>
-          <button type="button" onClick={onUpload} className="rounded-lg border border-yellow-500/50 hover:bg-yellow-500/10 px-6 py-3 font-bold text-yellow-400 transition-colors">BULK IMPORT</button>
-        </div>
-      </section>
-      <LiveDrawingBanner />
-      <PrizeShowcase title="Championship Ring + Belt" subtitle="Compete for the year-end title." />
-    </div>
   )
 }
 
@@ -644,13 +624,7 @@ export default function App() {
           </TabButton>
         </nav>
 
-        {tab === 'scoreboard' && !SHOW_LEADERBOARD && (
-          <div className="animate-fade-up pb-12">
-            <ChampionshipReveal onRegister={() => setTab('register')} onUpload={() => setTab('upload')} />
-          </div>
-        )}
-
-        {tab === 'scoreboard' && SHOW_LEADERBOARD && (
+        {tab === 'scoreboard' && (
           <div className="space-y-8 animate-fade-up pb-12">
             <LiveDrawingBanner />
             <PrizeShowcase
@@ -1120,10 +1094,6 @@ export default function App() {
         {tab === 'upload' && (
           <div className="max-w-2xl mx-auto animate-fade-up pb-12">
             <LiveDrawingBanner />
-            <div className="mb-6 rounded-lg border border-green-500/30 bg-green-500/10 p-4 text-center">
-              <p className="font-bold text-green-400">Sales submissions are still open.</p>
-              <p className="text-sm text-zinc-300 mt-1">You can still upload eligible sales before entries close.</p>
-            </div>
             <Card>
               <div className="p-6 border-b border-zinc-800">
                 <h2 className="text-xl font-bold text-yellow-500">Bulk Import SPIFFs</h2>
