@@ -3,6 +3,10 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
+  res.setHeader('Cache-Control', 'no-store')
+  const closed = process.env.SWEEPSTAKES_FORCE_OPEN !== 'true' && Date.now() >= Date.parse('2026-11-30T23:59:00-05:00')
+  if (closed) return res.status(403).json({ error: 'Sales submissions are now closed.', closed: true })
+
   try {
     const AIRTABLE_API_KEY = process.env.AIRTABLE_API_KEY
     const BASE_ID = process.env.AIRTABLE_BASE_ID
