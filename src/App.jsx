@@ -254,19 +254,19 @@ function PrizeShowcase({ title, subtitle }) {
 
 function LiveDrawingBanner() {
   return (
-    <section className="mb-6 rounded-2xl border border-yellow-500/40 bg-gradient-to-br from-zinc-900 via-black to-zinc-900 p-6 md:p-8 text-center">
+    <section className="mb-6 rounded-2xl border border-[#D4AF37]/40 bg-gradient-to-br from-zinc-900 via-black to-zinc-900 p-6 md:p-8 text-center">
       <div className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-white mb-3">
         <span className="w-2.5 h-2.5 rounded-full bg-red-500" aria-hidden="true" />
         Live on Facebook
       </div>
-      <h2 className="text-2xl md:text-3xl font-black text-yellow-400">THE VANGUARD WINNER WILL BE ANNOUNCED LIVE!</h2>
+      <h2 className="text-2xl md:text-3xl font-black bg-gradient-to-r from-[#F3DC93] via-[#D4AF37] to-[#B8860B] bg-clip-text text-transparent">THE VANGUARD WINNER WILL BE ANNOUNCED LIVE!</h2>
       <p className="text-zinc-300 mt-3">Join our Vanguard Winner Announcement Facebook Group and watch as we reveal the winner.</p>
       <p className="text-lg font-bold text-white mt-5">Tuesday, December 1, 2026</p>
       <div className="flex flex-wrap justify-center gap-8 mt-3 mb-6">
-        <div><div className="text-2xl font-black text-yellow-400">12:00 PM</div><div className="text-xs uppercase tracking-wider text-zinc-400">Central</div></div>
-        <div><div className="text-2xl font-black text-yellow-400">1:00 PM</div><div className="text-xs uppercase tracking-wider text-zinc-400">Eastern</div></div>
+        <div><div className="text-2xl font-black text-[#D4AF37]">12:00 PM</div><div className="text-xs uppercase tracking-wider text-zinc-400">Central</div></div>
+        <div><div className="text-2xl font-black text-[#D4AF37]">1:00 PM</div><div className="text-xs uppercase tracking-wider text-zinc-400">Eastern</div></div>
       </div>
-      <a href="https://www.facebook.com/groups/1424767869642388/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-yellow-200 via-yellow-400 to-yellow-600 px-6 py-4 font-bold text-black shadow-lg shadow-yellow-500/20 transition-all hover:brightness-110 hover:shadow-yellow-500/40 focus-visible:ring-2 focus-visible:ring-white">JOIN THE FACEBOOK GROUP</a>
+      <a href="https://www.facebook.com/groups/1424767869642388/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-[#F3DC93] via-[#D4AF37] to-[#B8860B] px-6 py-4 font-bold text-black shadow-lg shadow-[#D4AF37]/20 transition-all hover:brightness-110 hover:shadow-[#D4AF37]/40 focus-visible:ring-2 focus-visible:ring-white">JOIN THE FACEBOOK GROUP</a>
     </section>
   )
 }
@@ -274,10 +274,10 @@ function LiveDrawingBanner() {
 function ClosedEntries() {
   return (
     <div className="max-w-3xl mx-auto space-y-6 pb-12 text-center">
-      <div className="rounded-2xl border border-yellow-500/30 bg-zinc-900 p-6 md:p-8">
-        <Trophy className="w-12 h-12 mx-auto text-yellow-400 mb-4" />
+      <div className="rounded-2xl border border-[#D4AF37]/30 bg-zinc-900 p-6 md:p-8">
+        <Trophy className="w-12 h-12 mx-auto text-[#D4AF37] mb-4" />
         <p className="text-sm font-bold uppercase tracking-widest text-zinc-300">Sales submissions are now closed</p>
-        <h2 className="mt-3 text-3xl md:text-4xl font-black text-yellow-400">WHO WILL TAKE HOME THE TITLE?</h2>
+        <h2 className="mt-3 text-3xl md:text-4xl font-black bg-gradient-to-r from-[#F3DC93] via-[#D4AF37] to-[#B8860B] bg-clip-text text-transparent">WHO WILL TAKE HOME THE TITLE?</h2>
         <p className="mt-3 text-zinc-400">Join us live on Facebook as we announce our 2026 Vanguard Sweepstakes winners.</p>
       </div>
       <LiveDrawingBanner />
