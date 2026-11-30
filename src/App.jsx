@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   Crown,
   Medal,
+  AlertTriangle,
 } from 'lucide-react'
 import logo from '../Vanguard-logo.png'
 import paceLogo from '../Pace Logo White 2023.png'
