@@ -250,6 +250,25 @@ function PrizeShowcase({ title, subtitle }) {
   )
 }
 
+function LiveDrawingBanner() {
+  return (
+    <section className="mb-6 rounded-2xl border border-yellow-500/40 bg-gradient-to-br from-zinc-900 via-black to-zinc-900 p-6 md:p-8 text-center">
+      <div className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-white mb-3">
+        <span className="w-2.5 h-2.5 rounded-full bg-red-500" aria-hidden="true" />
+        Live on Facebook
+      </div>
+      <h2 className="text-2xl md:text-3xl font-black text-yellow-400">THE VANGUARD WINNER WILL BE ANNOUNCED LIVE!</h2>
+      <p className="text-zinc-300 mt-3">Join our Vanguard Winner Announcement Facebook Group and watch as we reveal the winner.</p>
+      <p className="text-lg font-bold text-white mt-5">Tuesday, December 1, 2026</p>
+      <div className="flex flex-wrap justify-center gap-8 mt-3 mb-6">
+        <div><div className="text-2xl font-black text-yellow-400">12:00 PM</div><div className="text-xs uppercase tracking-wider text-zinc-400">Central</div></div>
+        <div><div className="text-2xl font-black text-yellow-400">1:00 PM</div><div className="text-xs uppercase tracking-wider text-zinc-400">Eastern</div></div>
+      </div>
+      <a href="https://www.facebook.com/groups/1424767869642388/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-lg bg-[#1877F2] hover:bg-blue-600 px-6 py-4 font-bold text-white transition-colors focus-visible:ring-2 focus-visible:ring-white">JOIN THE FACEBOOK GROUP</a>
+    </section>
+  )
+}
+
 export default function App() {
   const [tab, setTab] = useState('scoreboard')
   const [scoreboard, setScoreboard] = useState([])
@@ -606,6 +625,7 @@ export default function App() {
 
         {tab === 'scoreboard' && (
           <div className="space-y-8 animate-fade-up pb-12">
+            <LiveDrawingBanner />
             <PrizeShowcase
               title="Championship Ring + Belt"
               subtitle="Compete for the year-end title."
@@ -1072,6 +1092,7 @@ export default function App() {
 
         {tab === 'upload' && (
           <div className="max-w-2xl mx-auto animate-fade-up pb-12">
+            <LiveDrawingBanner />
             <Card>
               <div className="p-6 border-b border-zinc-800">
                 <h2 className="text-xl font-bold text-yellow-500">Bulk Import SPIFFs</h2>
