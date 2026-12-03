@@ -18,7 +18,6 @@ import championshipRing from '../Ring.png'
 import championshipBelt from '../Belt.png'
 
 const BRANDS = ['Ferris', 'Scag', 'Wright']
-const ENTRY_CUTOFF = Date.parse('2026-11-30T23:59:00-05:00')
 
 function normalizeBrand(raw) {
   if (Array.isArray(raw)) raw = raw[0] || ''
@@ -278,38 +277,19 @@ function ClosedEntries() {
         <Trophy className="w-12 h-12 mx-auto text-[#D4AF37] mb-4" />
         <p className="text-sm font-bold uppercase tracking-widest text-zinc-300">Sales submissions are now closed</p>
         <h2 className="mt-3 text-3xl md:text-4xl font-black bg-gradient-to-r from-[#F3DC93] via-[#D4AF37] to-[#B8860B] bg-clip-text text-transparent">WHO WILL TAKE HOME THE TITLE?</h2>
-        <p className="mt-3 text-zinc-400">Join us live on Facebook as we announce our 2026 Vanguard Sweepstakes winners.</p>
+        <p className="mt-3 text-zinc-400">Visit our Facebook group for the 2026 Vanguard Sweepstakes winner announcement.</p>
       </div>
-      <LiveDrawingBanner />
+      <section className="rounded-2xl border border-[#D4AF37]/40 bg-zinc-900 p-6 md:p-8">
+        <a href="https://www.facebook.com/groups/1424767869642388/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-[#F3DC93] via-[#D4AF37] to-[#B8860B] px-6 py-4 font-bold text-black hover:brightness-110">JOIN THE FACEBOOK GROUP</a>
+      </section>
     </div>
   )
 }
 
 export default function App() {
   const [tab, setTab] = useState('scoreboard')
-  const [entriesClosed, setEntriesClosed] = useState(() => Date.now() >= ENTRY_CUTOFF)
-  useEffect(() => {
-    let active = true
-    let serverOffset = 0
-    let forceOpen = false
-    const tick = () => { if (active) setEntriesClosed(!forceOpen && Date.now() + serverOffset >= ENTRY_CUTOFF) }
-    const sync = async () => {
-      try {
-        const response = await fetch('/api/airtable?status=1', { cache: 'no-store' })
-        if (!response.ok) return
-        const status = await response.json()
-        if (!active || typeof status.closed !== 'boolean' || !Number.isFinite(status.serverTime)) return
-        serverOffset = status.serverTime - Date.now()
-        forceOpen = status.forceOpen === true
-        tick()
-      } catch { /* Local cutoff remains active if status is temporarily unavailable. */ }
-    }
-    sync()
-    const clock = setInterval(tick, 1000)
-    const poll = setInterval(sync, 15000)
-    window.addEventListener('focus', sync)
-    return () => { active = false; clearInterval(clock); clearInterval(poll); window.removeEventListener('focus', sync) }
-  }, [])
+  // Contest explicitly closed; reopen only by changing this flag and both API guards.
+  const entriesClosed = true
   const [scoreboard, setScoreboard] = useState([])
   const [loading, setLoading] = useState(true)
   const [lastRefresh, setLastRefresh] = useState(null)
