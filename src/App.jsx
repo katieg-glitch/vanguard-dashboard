@@ -647,7 +647,7 @@ export default function App() {
           </TabButton>
         </nav>
 
-        {entriesClosed && tab !== 'prizes' && <ClosedEntries />}
+        {entriesClosed && <ClosedEntries />}
 
         {tab === 'scoreboard' && !entriesClosed && (
           <div className="space-y-8 animate-fade-up pb-12">
