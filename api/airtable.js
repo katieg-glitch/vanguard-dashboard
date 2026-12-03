@@ -1,7 +1,7 @@
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store')
-  const closed = process.env.SWEEPSTAKES_FORCE_OPEN !== 'true' && Date.now() >= Date.parse('2026-11-30T23:59:00-05:00')
-  if (req.query?.status === '1') return res.status(200).json({ closed, serverTime: Date.now(), cutoff: Date.parse('2026-11-30T23:59:00-05:00'), forceOpen: process.env.SWEEPSTAKES_FORCE_OPEN === 'true' })
+  const closed = true // Contest explicitly closed; preserve original handler below.
+  if (req.query?.status === '1') return res.status(200).json({ closed, serverTime: Date.now(), cutoff: Date.parse('2026-11-30T23:59:00-05:00'), forceOpen: false })
   if (closed) return res.status(403).json({ closed: true, airtableOk: false, error: 'Leaderboard is now closed.' })
   try {
     const AIRTABLE_API_KEY = process.env.AIRTABLE_API_KEY
