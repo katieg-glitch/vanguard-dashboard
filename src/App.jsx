@@ -1265,7 +1265,7 @@ export default function App() {
           </div>
         )}
 
-        {tab === 'prizes' && (
+        {tab === 'prizes' && !entriesClosed && (
           <div className="space-y-6 animate-fade-up pb-12">
             <div className="text-center py-8">
               <div className="text-sm font-semibold text-zinc-500 uppercase tracking-wider mb-2">
