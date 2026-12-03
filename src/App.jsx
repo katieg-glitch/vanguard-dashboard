@@ -272,15 +272,14 @@ function LiveDrawingBanner() {
 
 function ClosedEntries() {
   return (
-    <div className="max-w-3xl mx-auto space-y-6 pb-12 text-center">
-      <div className="rounded-2xl border border-[#D4AF37]/30 bg-zinc-900 p-6 md:p-8">
-        <Trophy className="w-12 h-12 mx-auto text-[#D4AF37] mb-4" />
-        <p className="text-sm font-bold uppercase tracking-widest text-zinc-300">Sales submissions are now closed</p>
-        <h2 className="mt-3 text-3xl md:text-4xl font-black bg-gradient-to-r from-[#F3DC93] via-[#D4AF37] to-[#B8860B] bg-clip-text text-transparent">WHO WILL TAKE HOME THE TITLE?</h2>
-        <p className="mt-3 text-zinc-400">Visit our Facebook group for the 2026 Vanguard Sweepstakes winner announcement.</p>
-      </div>
-      <section className="rounded-2xl border border-[#D4AF37]/40 bg-zinc-900 p-6 md:p-8">
-        <a href="https://www.facebook.com/groups/1424767869642388/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-[#F3DC93] via-[#D4AF37] to-[#B8860B] px-6 py-4 font-bold text-black hover:brightness-110">JOIN THE FACEBOOK GROUP</a>
+    <div className="max-w-3xl mx-auto pb-12 text-center">
+      <section className="rounded-2xl border border-[#D4AF37]/30 bg-gradient-to-br from-zinc-900 via-black to-zinc-900 p-8 md:p-12">
+        <Trophy aria-hidden="true" className="w-12 h-12 md:w-16 md:h-16 mx-auto text-[#D4AF37] mb-6" />
+        <h2 className="text-3xl md:text-4xl font-black bg-gradient-to-r from-[#F3DC93] via-[#D4AF37] to-[#B8860B] bg-clip-text text-transparent">THE 2026 VANGUARD SWEEPSTAKES HAS CONCLUDED</h2>
+        <p className="mt-5 text-zinc-300 leading-relaxed">Congratulations to our winners, and thank you to everyone who participated in this year's Vanguard Power Sweepstakes.</p>
+        <div className="mt-6 pt-6 border-t border-zinc-800">
+          <p className="text-sm font-semibold uppercase tracking-widest text-zinc-400">SALES SUBMISSIONS ARE OFFICIALLY CLOSED</p>
+        </div>
       </section>
     </div>
   )
